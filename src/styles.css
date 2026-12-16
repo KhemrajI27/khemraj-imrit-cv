@@ -1,0 +1,114 @@
+:root {
+  --bg: #ffffff;
+  --fg: #1a1a1a;
+  --muted: #5c5c5c;
+  --accent: #0066cc;
+  --border: #e0e0e0;
+  --card: #fafafa;
+  --max-width: 760px;
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Dark mode: automatic via device, plus manual override */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111111;
+    --fg: #ededed;
+    --muted: #a0a0a0;
+    --accent: #4da3ff;
+    --border: #2a2a2a;
+    --card: #1a1a1a;
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #111111;
+  --fg: #ededed;
+  --muted: #a0a0a0;
+  --accent: #4da3ff;
+  --border: #2a2a2a;
+  --card: #1a1a1a;
+}
+
+* { box-sizing: border-box; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.6;
+  transition: background 0.2s, color 0.2s;
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 3rem 1.25rem;
+}
+
+/* Header */
+.header { position: relative; margin-bottom: 2.5rem; }
+.header h1 { margin: 0 0 0.25rem; font-size: 2rem; }
+.header .title { color: var(--muted); margin: 0 0 0.75rem; }
+.header .summary { margin: 0.75rem 0; }
+.header .links a { margin-right: 1rem; font-size: 0.95rem; }
+
+.theme-toggle {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--card);
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+/* Sections */
+.section { margin-bottom: 2.25rem; }
+.section h2 {
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0.35rem;
+  margin-bottom: 1rem;
+}
+
+/* Skills */
+.skills-list { display: flex; flex-direction: column; gap: 0.4rem; }
+.skill-row strong { display: inline-block; min-width: 110px; }
+
+/* Experience / Education */
+.entry { margin-bottom: 1.1rem; }
+.entry-head { display: flex; justify-content: space-between; flex-wrap: wrap; }
+.entry-head strong { font-size: 1rem; }
+.entry-head .period { color: var(--muted); font-size: 0.9rem; }
+.entry .sub { color: var(--muted); font-size: 0.95rem; }
+.entry ul { margin: 0.4rem 0 0 1.1rem; padding: 0; }
+
+/* Projects */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1rem;
+}
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem;
+}
+.card h3 { margin: 0 0 0.4rem; font-size: 1rem; }
+.card p { margin: 0 0 0.6rem; font-size: 0.92rem; color: var(--muted); }
+.card .tech { font-size: 0.82rem; color: var(--muted); margin-bottom: 0.6rem; }
+.card .card-links a { margin-right: 0.75rem; font-size: 0.88rem; }
