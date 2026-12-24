@@ -1,6 +1,7 @@
 export const cv = {
    name: "Khemraj Imrit",
    title: "Software Eningeer",
+   photo: "/profile.jpg",
    summary:
       "Full-stack developer with a software engineering bootcamp background and 10+ years of experience leading teams and solving complex problems in high-stakes environments. I build with React, Node.js/Express, and PostgreSQL, and I care about clean, maintainable code and clear communication.", // Need to reword!!
    location: "Middletown, NY",
